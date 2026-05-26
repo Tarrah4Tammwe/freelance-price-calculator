@@ -1,9 +1,10 @@
 import { Metadata } from 'next'
+import { seoConfig } from '@/config/seo.config'
 
 export const metadata: Metadata = {
   title: 'Freelance Rates by Industry 2024 — Hourly & Day Rates',
   description: 'Global freelance hourly rates, day rates, and project pricing by industry. Compare designers, writers, developers, virtual assistants, and more.',
-  alternates: { canonical: 'https://freelancepricecalculator.com/guides/freelance-rates-by-industry' }
+  alternates: { canonical: `${seoConfig.siteUrl}/guides/freelance-rates-by-industry` }
 }
 
 export default function Page() {

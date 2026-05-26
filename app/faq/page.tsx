@@ -1,5 +1,6 @@
 import { Metadata } from 'next'
-export const metadata: Metadata = { title: 'Freelance Pricing FAQ', description: 'Common questions about freelance pricing, rates, negotiation, and income.', alternates: { canonical: 'https://freelancepricecalculator.com/faq' } }
+import { seoConfig } from '@/config/seo.config'
+export const metadata: Metadata = { title: 'Freelance Pricing FAQ', description: 'Common questions about freelance pricing, rates, negotiation, and income.', alternates: { canonical: `${seoConfig.siteUrl}/faq` } }
 export default function Page() {
   const faqs = [
     { q: 'What is a good starting freelance rate?', a: 'Most beginners start at $20–40/hour. As you build skills/portfolio, increase to $50–100/hour. Senior freelancers charge $100–300+/hour depending on speciality.' },

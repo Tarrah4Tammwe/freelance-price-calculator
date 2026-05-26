@@ -1,9 +1,10 @@
 import { Metadata } from 'next'
+import { seoConfig } from '@/config/seo.config'
 
 export const metadata: Metadata = {
   title: 'Freelance Platform Fees: How Much Do Upwork, Fiverr & Freelancer Take?',
   description: 'Compare platform fees on Upwork, Fiverr, Freelancer, PeoplePerHour, and Toptal. Learn which platform takes the biggest cut of your earnings.',
-  alternates: { canonical: 'https://freelancepricecalculator.com/guides/freelance-platform-fees' }
+  alternates: { canonical: `${seoConfig.siteUrl}/guides/freelance-platform-fees` }
 }
 
 export default function Page() {

@@ -1,9 +1,10 @@
 import { Metadata } from 'next'
+import { seoConfig } from '@/config/seo.config'
 
 export const metadata: Metadata = {
   title: 'How to Price Freelance Projects: Formula & Examples',
   description: 'Learn how to calculate project-based pricing instead of hourly rates. Scope creep, estimation, and profit margins explained.',
-  alternates: { canonical: 'https://freelancepricecalculator.com/guides/project-based-pricing' }
+  alternates: { canonical: `${seoConfig.siteUrl}/guides/project-based-pricing` }
 }
 
 export default function Page() {

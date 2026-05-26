@@ -1,9 +1,10 @@
 import { Metadata } from 'next'
+import { seoConfig } from '@/config/seo.config'
 
 export const metadata: Metadata = {
   title: 'How to Calculate Your Freelance Rate in 5 Steps',
   description: 'Learn the exact formula to calculate your freelance hourly rate, day rate, and project pricing. Step-by-step guide with examples.',
-  alternates: { canonical: 'https://freelancepricecalculator.com/guides/how-to-calculate-freelance-rate' }
+  alternates: { canonical: `${seoConfig.siteUrl}/guides/how-to-calculate-freelance-rate` }
 }
 
 export default function Page() {
