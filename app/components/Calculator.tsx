@@ -107,7 +107,7 @@ export default function Calculator() {
               className="adsbygoogle"
               style={{ display: 'block', width: '100%', height: '90px' }}
               data-ad-client={process.env.NEXT_PUBLIC_GOOGLE_ADSENSE_CLIENT_ID}
-              data-ad-slot="TOP_AD_SLOT_ID"
+              data-ad-slot="9909011735"
               data-ad-format="horizontal"
             />
           ) : (
@@ -487,7 +487,7 @@ export default function Calculator() {
                       className="adsbygoogle"
                       style={{ display: 'block', width: '100%', height: '250px' }}
                       data-ad-client={process.env.NEXT_PUBLIC_GOOGLE_ADSENSE_CLIENT_ID}
-                      data-ad-slot="MID_AD_SLOT_ID"
+                      data-ad-slot="9571238459"
                       data-ad-format="rectangle"
                     />
                   ) : (
@@ -507,7 +507,7 @@ export default function Calculator() {
                   className="adsbygoogle"
                   style={{ display: 'block', width: '100%', height: '250px' }}
                   data-ad-client={process.env.NEXT_PUBLIC_GOOGLE_ADSENSE_CLIENT_ID}
-                  data-ad-slot="SIDEBAR_AD_SLOT_ID"
+                  data-ad-slot="2572172105"
                   data-ad-format="rectangle"
                 />
               ) : (
