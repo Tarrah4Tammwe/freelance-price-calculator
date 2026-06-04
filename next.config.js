@@ -2,22 +2,6 @@
 const nextConfig = {
   reactStrictMode: true,
 
-  async redirects() {
-    return [
-      {
-        source: '/:path*',
-        has: [
-          {
-            type: 'host',
-            value: 'www.freelancepricecalculator.com',
-          },
-        ],
-        destination: 'https://freelancepricecalculator.com/:path*',
-        permanent: true,
-      },
-    ]
-  },
-
   async headers() {
     return [
       {
