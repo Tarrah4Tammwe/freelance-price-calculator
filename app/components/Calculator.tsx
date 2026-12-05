@@ -4,8 +4,7 @@ import { useState, useCallback } from 'react'
 import {
   calculate,
   CURRENCY_SYMBOLS,
-  AFFILIATE_LINKS,
-  type CalculatorInputs,
+    type CalculatorInputs,
   type CalculatorResults,
   type Currency,
   type Industry,
@@ -74,25 +73,25 @@ export default function Calculator() {
   }
 
   const inputClass =
-    'w-full bg-white border border-border rounded-sm px-3 py-2.5 text-sm text-ink focus:outline-none focus:border-ink transition-colors'
+    'w-full bg-white border border-border rounded-lg px-3 py-2.5 text-sm text-ink focus:outline-none focus:border-ink transition-colors'
   const labelClass = 'block text-xs font-medium text-muted uppercase tracking-wider mb-1.5'
 
   return (
     <div className="w-full">
       {/* ─── Header ─── */}
-      <header className="bg-ink text-paper py-6 px-4 md:px-8">
+      <header className="hero-bg text-paper py-10 md:py-14 px-4 md:px-8">
         <div className="max-w-5xl mx-auto">
           <div className="flex items-start">
             <div>
-              <p className="font-mono text-xs text-muted tracking-widest mb-2 uppercase">
-                Freelance Price Calculator
+              <p className="inline-flex items-center gap-2 font-mono text-[11px] text-[#D9D6CE] tracking-widest mb-4 uppercase border border-white/15 rounded-full px-3 py-1 bg-white/5">
+                <span className="w-1.5 h-1.5 rounded-full bg-accent" /> Free rate calculator
               </p>
-              <h1 className="font-display text-3xl md:text-5xl leading-none text-balance">
+              <h1 className="font-display text-4xl md:text-6xl leading-[1.02] text-balance">
                 Set Your Rate.<br />
-                <em className="text-accent">Know Your Worth.</em>
+                <em className="text-[#FF7A45]">Know Your Worth.</em>
               </h1>
-              <p className="mt-3 text-sm text-[#B8B5AE] max-w-xl leading-relaxed">
-                The most comprehensive freelance rate calculator online. Calculate your ideal hourly rate, day rate, project price and true take-home profit — in any currency.
+              <p className="mt-5 text-base text-[#C9C6BE] max-w-xl leading-relaxed">
+                Work out the hourly rate, day rate and project price you need, starting from your own costs, tax and billable hours. Free, in 17 currencies.
               </p>
             </div>
           </div>
@@ -110,9 +109,7 @@ export default function Calculator() {
               data-ad-slot="9909011735"
               data-ad-format="horizontal"
             />
-          ) : (
-            <span>Advertisement</span>
-          )}
+          ) : null}
         </div>
       </div>
 
@@ -122,7 +119,7 @@ export default function Calculator() {
           {/* ─── Calculator Form ─── */}
           <div className="space-y-6">
             {/* Section: Goals */}
-            <section className="bg-card border border-border rounded-sm p-6">
+            <section className="bg-card border border-border rounded-xl p-6">
               <div className="flex items-center gap-3 mb-5">
                 <span className="accent-line" />
                 <h2 className="font-display text-xl">Income Goals</h2>
@@ -181,7 +178,7 @@ export default function Calculator() {
             </section>
 
             {/* Section: Expenses */}
-            <section className="bg-card border border-border rounded-sm p-6">
+            <section className="bg-card border border-border rounded-xl p-6">
               <div className="flex items-center gap-3 mb-5">
                 <span className="accent-line" />
                 <h2 className="font-display text-xl">Monthly Expenses</h2>
@@ -215,7 +212,7 @@ export default function Calculator() {
             </section>
 
             {/* Section: Work Pattern */}
-            <section className="bg-card border border-border rounded-sm p-6">
+            <section className="bg-card border border-border rounded-xl p-6">
               <div className="flex items-center gap-3 mb-5">
                 <span className="accent-line" />
                 <h2 className="font-display text-xl">Work Pattern</h2>
@@ -255,7 +252,7 @@ export default function Calculator() {
             </section>
 
             {/* Section: Tax + Platform + Industry */}
-            <section className="bg-card border border-border rounded-sm p-6">
+            <section className="bg-card border border-border rounded-xl p-6">
               <div className="flex items-center gap-3 mb-5">
                 <span className="accent-line" />
                 <h2 className="font-display text-xl">Tax, Platform & Industry</h2>
@@ -294,7 +291,7 @@ export default function Calculator() {
                     <optgroup label="Low–Mid Fee Platforms">
                       <option value="freelancer">Freelancer.com (10%)</option>
                       <option value="guru">Guru (9%)</option>
-                      <option value="upwork">Upwork (~15% averaged)</option>
+                      <option value="upwork">Upwork (up to 15%, planning figure)</option>
                       <option value="99designs">99designs (~15%)</option>
                       <option value="designhill">Designhill (~15%)</option>
                     </optgroup>
@@ -331,7 +328,7 @@ export default function Calculator() {
             <button
               onClick={handleCalculate}
               disabled={loading}
-              className="w-full bg-accent text-white font-semibold text-base py-4 rounded-sm hover:bg-[#E04400] transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
+              className="w-full bg-accent text-white font-semibold text-base py-4 rounded-xl hover:bg-[#B93507] transition-colors disabled:opacity-60 flex items-center justify-center gap-2"
             >
               {loading ? (
                 <>
@@ -352,7 +349,7 @@ export default function Calculator() {
             {results && calculated && (
               <div id="results" className="animate-slide-up space-y-4">
                 {/* Primary rate */}
-                <div className="bg-ink text-paper rounded-sm p-6">
+                <div className="bg-ink text-paper rounded-xl p-6">
                   <p className="font-mono text-xs tracking-widest text-muted uppercase mb-1">Your Recommended Rate</p>
                   <div className="flex items-end gap-3">
                     <span className="font-display text-5xl text-accent">{sym}{results.recommendedHourlyRate}</span>
@@ -376,7 +373,7 @@ export default function Calculator() {
                     { label: 'Month Rate', value: `${sym}${results.monthRate}`, sub: 'approx.' },
                     { label: 'Annual Gross', value: `${sym}${(results.annualGrossNeeded / 1000).toFixed(0)}k`, sub: 'needed' },
                   ].map((item) => (
-                    <div key={item.label} className="bg-card border border-border rounded-sm p-4 text-center">
+                    <div key={item.label} className="bg-card border border-border rounded-xl p-4 text-center">
                       <p className="text-xs text-muted uppercase tracking-wider mb-1">{item.label}</p>
                       <p className="font-display text-2xl text-ink">{item.value}</p>
                       <p className="text-xs text-muted mt-0.5">{item.sub}</p>
@@ -385,7 +382,7 @@ export default function Calculator() {
                 </div>
 
                 {/* Annual financial breakdown */}
-                <div className="bg-card border border-border rounded-sm p-5">
+                <div className="bg-card border border-border rounded-xl p-5">
                   <h3 className="font-display text-lg mb-3">Annual Financial Picture</h3>
                   <div className="space-y-2">
                     {[
@@ -403,7 +400,7 @@ export default function Calculator() {
                 </div>
 
                 {/* Project pricing */}
-                <div className="bg-card border border-border rounded-sm p-5">
+                <div className="bg-card border border-border rounded-xl p-5">
                   <h3 className="font-display text-lg mb-3">Project Pricing Guide</h3>
                   <div className="grid grid-cols-3 gap-3">
                     {[
@@ -421,7 +418,7 @@ export default function Calculator() {
                 </div>
 
                 {/* Benchmark */}
-                <div className="bg-card border border-border rounded-sm p-5">
+                <div className="bg-card border border-border rounded-xl p-5">
                   <h3 className="font-display text-lg mb-3">Market Rate Benchmark</h3>
                   <p className="text-xs text-muted mb-2 uppercase tracking-wider">
                     {inputs.industry} industry — global mid-market
@@ -457,7 +454,7 @@ export default function Calculator() {
                 </div>
 
                 {/* ─── Premium CTA ─── */}
-                <div className="border-2 border-accent rounded-sm p-6 bg-[#FFF7F4]">
+                <div className="border-2 border-accent rounded-xl p-6 bg-[#FFF6F1]">
                   <div className="flex items-start justify-between gap-4">
                     <div>
                       <p className="font-mono text-xs text-accent tracking-widest uppercase mb-1">Premium Excel Pack — $4.99 one-off</p>
@@ -472,7 +469,7 @@ export default function Calculator() {
                       <button
                         onClick={handlePremiumDownload}
                         disabled={checkoutLoading}
-                        className="bg-accent text-white font-semibold px-6 py-3 rounded-sm hover:bg-[#E04400] transition-colors disabled:opacity-60 flex items-center gap-2"
+                        className="bg-accent text-white font-semibold px-6 py-3 rounded-xl hover:bg-[#B93507] transition-colors disabled:opacity-60 flex items-center gap-2"
                       >
                         {checkoutLoading ? 'Redirecting to checkout…' : 'Get the Excel Pack — $4.99'}
                       </button>
@@ -490,9 +487,7 @@ export default function Calculator() {
                       data-ad-slot="9571238459"
                       data-ad-format="rectangle"
                     />
-                  ) : (
-                    <span>Advertisement</span>
-                  )}
+                  ) : null}
                 </div>
               </div>
             )}
@@ -510,37 +505,11 @@ export default function Calculator() {
                   data-ad-slot="2572172105"
                   data-ad-format="rectangle"
                 />
-              ) : (
-                <span>Advertisement</span>
-              )}
-            </div>
-
-            {/* Affiliate links */}
-            <div className="bg-card border border-border rounded-sm p-4">
-              <p className="font-mono text-xs text-muted uppercase tracking-wider mb-3">Freelancer Tools</p>
-              <div className="space-y-3">
-                {Object.values(AFFILIATE_LINKS).map((link) => (
-                  <a
-                    key={link.name}
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer sponsored"
-                    className="block group"
-                  >
-                    <p className="text-sm font-medium text-ink group-hover:text-accent transition-colors">
-                      {link.name} →
-                    </p>
-                    <p className="text-xs text-muted leading-snug">{link.description}</p>
-                  </a>
-                ))}
-              </div>
-              <p className="text-[10px] text-muted mt-3 leading-tight">
-                Some links are affiliate links. We may earn a small commission at no cost to you.
-              </p>
+              ) : null}
             </div>
 
             {/* Quick tips */}
-            <div className="bg-card border border-border rounded-sm p-4">
+            <div className="bg-card border border-border rounded-xl p-4">
               <p className="font-mono text-xs text-muted uppercase tracking-wider mb-3">Freelance Rate Tips</p>
               <ul className="text-xs text-muted space-y-2 leading-relaxed">
                 <li><strong className="text-ink">Never price below your floor.</strong> Your minimum rate is your survival threshold.</li>
@@ -560,10 +529,10 @@ export default function Calculator() {
           </h2>
           <div className="prose prose-sm text-muted space-y-4">
             <p>
-              This <strong>freelance price calculator</strong> — also known as a <strong>freelance rate calculator</strong> — helps independent professionals worldwide calculate the exact hourly rate, day rate, and project price they need to charge to meet their income goals, cover their expenses, and account for tax.
+              This calculator helps independent professionals work out the hourly rate, day rate and project price they need to meet an income goal, cover their expenses and allow for tax.
             </p>
             <p>
-              Unlike generic tools, this calculator accounts for <strong>platform fees</strong> (Upwork, Fiverr, Freelancer.com), your specific industry benchmarks, and gives you a full project pricing guide based on your real numbers.
+              It also adjusts for <strong>platform fees</strong> if you sell through a marketplace, compares your result with an indicative range for your field, and converts your hourly rate into day, week, month and project prices.
             </p>
             <h3 className="font-display text-xl text-ink">How to calculate your freelance rate</h3>
             <p>
@@ -579,26 +548,26 @@ export default function Calculator() {
           {[
             {
               q: 'How do I calculate my freelance rate?',
-              a: 'Add up your desired annual income, all business and personal expenses, and estimated taxes. Divide by your annual billable hours (typically 1,000–1,200). Add a 30% buffer for reliability. Our freelance price calculator does this instantly.',
+              a: 'Add up your desired annual income, all business and personal expenses, and estimated taxes. Divide by your annual billable hours, which is often well below a full working year (the calculator assumes 30 hours a week for 46 weeks, or 1,380 hours). Add a buffer for unpaid revisions and quiet months. The calculator does this for you.',
             },
             {
               q: 'What is a good freelance hourly rate?',
-              a: 'Globally, freelance rates range from $25–$250/hour depending on skill, experience, and industry. Use this freelance rate calculator to find your personal minimum based on your actual costs — not someone else\'s.',
+              a: 'It depends on skill, experience, industry and market, so the range is very wide. A better starting point than someone else\'s rate is your own break-even rate, which this calculator works out from your costs. Our industry rate pages show how typical ranges compare with published pay data.',
             },
             {
               q: 'How do platform fees affect my freelance income?',
-              a: 'Significantly. Upwork charges 10–20%, Fiverr charges 20%, and Freelancer.com charges 10%. Our calculator factors these in automatically so you see your true take-home rate.',
+              a: 'Marketplace fees come out of what you earn, so your rate has to rise to leave your take-home unchanged. Fiverr, for example, takes 20% of seller earnings, and Upwork states a freelancer fee of 0–15% per contract. Our platform fees guide explains how to price after fees.',
             },
             {
               q: 'How do I price a freelance project?',
-              a: 'Estimate hours, multiply by your hourly rate, and add 10% for revisions. Our tool generates small, medium, and large project prices based on your calculated rate.',
+              a: 'Estimate the hours, multiply by your hourly rate, and add a buffer for revisions. The calculator shows example prices for roughly 10-hour, 40-hour and 160-hour projects, and our project pricing guide covers the method in more detail.',
             },
             {
               q: 'Is this freelance calculator free?',
-              a: `Yes, completely free. The optional $4.99 download gives you a personalised Excel pack with your profit dashboard, expense tracker, rate benchmarking, and a pre-filled invoice template.`,
+              a: `Yes. The calculator and the guides are free. The optional $4.99 Excel pack adds a dashboard, tracker, benchmark table and invoice template pre-filled with your numbers.`,
             },
           ].map((faq, i) => (
-            <details key={i} className="group bg-card border border-border rounded-sm">
+            <details key={i} className="group bg-card border border-border rounded-xl">
               <summary className="p-4 font-medium text-sm cursor-pointer list-none flex justify-between items-center">
                 {faq.q}
                 <span className="text-accent font-mono group-open:rotate-180 transition-transform inline-block">↓</span>
@@ -609,7 +578,7 @@ export default function Calculator() {
         </section>
 
         {/* ─── Resources & Guides ─── */}
-        <section className="bg-gradient-to-br from-[#E8E5DF] to-[#F7F4EF] border-2 border-[#D4CFC5] rounded-lg p-12 mb-16">
+        <section className="bg-gradient-to-br from-[#E8E5DF] to-[#FAFAF7] border-2 border-[#D4CFC5] rounded-lg p-12 mb-16">
           <div className="max-w-5xl mx-auto">
             <div className="mb-2 inline-block">
               <span className="font-mono text-xs text-accent uppercase tracking-widest">Resources</span>
@@ -654,24 +623,6 @@ export default function Calculator() {
         </section>
       </main>
 
-      {/* ─── Footer ─── */}
-      <footer className="bg-ink text-[#B8B5AE] py-8 px-4 mt-12">
-        <div className="max-w-5xl mx-auto flex flex-col sm:flex-row justify-between items-start gap-4">
-          <div>
-            <p className="font-display text-paper text-lg mb-1">Freelance Price Calculator</p>
-            <p className="text-xs">The free freelance rate calculator for professionals worldwide.</p>
-          </div>
-          <div className="text-xs space-y-1 text-right">
-            <p>© {new Date().getFullYear()} freelancepricecalculator.com</p>
-            <p>Free to use. No data collected.</p>
-            <p>
-              <a href="/privacy" className="hover:text-paper transition-colors">Privacy Policy</a>
-              {' · '}
-              <a href="/terms" className="hover:text-paper transition-colors">Terms</a>
-            </p>
-          </div>
-        </div>
-      </footer>
     </div>
   )
 }

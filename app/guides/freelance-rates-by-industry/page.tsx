@@ -1,8 +1,9 @@
 import { Metadata } from 'next'
 import { seoConfig } from '@/config/seo.config'
+import { ArticleMeta } from '@/app/components/ArticleShell'
 
 export const metadata: Metadata = {
-  title: 'Freelance Rates by Industry 2024 — Hourly & Day Rates',
+  title: 'Freelance Rates by Industry: Hourly and Day Rate Estimates',
   description: 'Global freelance hourly rates, day rates, and project pricing by industry. Compare designers, writers, developers, virtual assistants, and more.',
   alternates: { canonical: `${seoConfig.siteUrl}/guides/freelance-rates-by-industry` }
 }
@@ -25,10 +26,15 @@ export default function Page() {
 
   return (
     <article className="max-w-3xl mx-auto px-4 md:px-8 py-12 md:py-16">
-      <h1 className="font-display text-4xl md:text-5xl mb-3 text-balance">Freelance Rates by Industry 2024</h1>
-      <p className="text-muted mb-10 text-lg">Real hourly rates, day rates, and project pricing across 12 industries. Compare your rate to the market.</p>
+      <h1 className="font-display text-4xl md:text-5xl mb-3 text-balance">Freelance Rates by Industry</h1>
+      <p className="text-muted mb-10 text-lg">Estimated hourly rates and day rates across 12 freelance specialities, with the factors that move them. These are editorial estimates, not survey results.</p>
+      <ArticleMeta />
       
       <div className="space-y-8">
+        <section className="border-l-4 border-accent bg-card p-4 rounded-r text-sm">
+          <p><strong>How to read these figures.</strong> They are editorial estimates for planning, not survey results. For six of these fields we compare them with published employee pay data on dedicated pages: <a className="underline" href="/industry-rates/web-development">web development</a>, <a className="underline" href="/industry-rates/graphic-design">graphic design</a>, <a className="underline" href="/industry-rates/uiux-design">UI/UX design</a>, <a className="underline" href="/industry-rates/copywriting">copywriting</a>, <a className="underline" href="/industry-rates/virtual-assistant">virtual assistance</a> and <a className="underline" href="/industry-rates/seo-marketing">SEO and marketing</a>. See the <a className="underline" href="/methodology">methodology</a> for how we treat estimates.</p>
+        </section>
+
         <section>
           <h2 className="font-display text-2xl mb-6">Global Freelance Rates by Speciality</h2>
           <div className="space-y-4">
@@ -54,11 +60,11 @@ export default function Page() {
         <section className="bg-paper border border-border rounded-sm p-6">
           <h2 className="font-display text-2xl mb-4">Key Factors That Affect Your Rate</h2>
           <ul className="space-y-3 text-sm">
-            <li><strong>Experience:</strong> Junior freelancers (0–2 years) charge 30–50% less than senior freelancers (5+ years)</li>
-            <li><strong>Location:</strong> US/UK rates are 2–3× higher than Southeast Asia or Eastern Europe</li>
+            <li><strong>Experience:</strong> Junior freelancers usually charge considerably less than senior freelancers</li>
+            <li><strong>Location:</strong> Rates in the US and UK are often substantially higher than in lower-cost markets, although remote work has narrowed some of the gap</li>
             <li><strong>Specialisation:</strong> Niche skills (Shopify + Facebook Ads + conversion) command higher rates than general skills</li>
             <li><strong>Portfolio:</strong> Proven results (case studies, testimonials) justify higher rates</li>
-            <li><strong>Demand:</strong> In-demand skills (Python, React, UI/UX) pay 30–50% premium</li>
+            <li><strong>Demand:</strong> Skills in short supply relative to demand often earn a premium</li>
             <li><strong>Availability:</strong> Full-time retainer clients pay less; one-off projects can command higher rates</li>
           </ul>
         </section>

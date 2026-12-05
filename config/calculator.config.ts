@@ -76,7 +76,7 @@ export interface CalculatorResults {
 export const PLATFORM_FEES: Record<Platform, number> = {
   independent:   0,    // Own clients, own website, referrals — no platform cut
   direct:        0,    // Direct contract outside any platform
-  upwork:        0.15, // Averaged: 20% <$500, 10% $500–$10k, 5% >$10k per client
+  upwork:        0.15, // Upwork states 0–15% per contract; 15% is used as a cautious planning figure
   fiverr:        0.20, // Flat 20% on all earnings
   freelancer:    0.10, // 10% service fee
   toptal:        0,    // Toptal absorbs the fee from their client margin
@@ -238,7 +238,7 @@ export const AFFILIATE_LINKS = {
   bonsai: {
     name: 'Bonsai — Contracts & Invoicing',
     url: 'https://www.hellobonsai.com', // ← REPLACE with your affiliate link
-    description: 'All-in-one contracts, proposals, invoicing & time tracking. Used by 500k+ freelancers.',
+    description: 'All-in-one contracts, proposals, invoicing & time tracking.',
     commission: '200% of first month or 30% on annual plans',
     signupUrl: 'https://www.hellobonsai.com/affiliates',
     openTo: 'International — anyone can join',

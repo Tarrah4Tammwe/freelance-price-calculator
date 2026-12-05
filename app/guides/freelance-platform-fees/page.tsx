@@ -1,32 +1,30 @@
 import { Metadata } from 'next'
 import { seoConfig } from '@/config/seo.config'
+import { ArticleMeta } from '@/app/components/ArticleShell'
+import { siteMeta } from '@/config/site.config'
 
 export const metadata: Metadata = {
-  title: 'Freelance Platform Fees: How Much Do Upwork, Fiverr & Freelancer Take?',
-  description: 'Compare platform fees on Upwork, Fiverr, Freelancer, PeoplePerHour, and Toptal. Learn which platform takes the biggest cut of your earnings.',
+  title: 'Freelance Platform Fees Explained: What Upwork, Fiverr and Others Take',
+  description: 'How freelance marketplace fees work, what Upwork and Fiverr currently charge sellers, and how to raise your rate so platform fees do not cut your take-home pay.',
   alternates: { canonical: `${seoConfig.siteUrl}/guides/freelance-platform-fees` }
 }
 
 export default function Page() {
   const platforms = [
-    { name: 'Upwork', fee: '5–20%', details: 'First $500/client: 20%. Next $9.5k: 10%. $9.5k+: 5%. Monthly subscription tier available.' },
-    { name: 'Fiverr', fee: '20%', details: '20% platform fee on all orders. No tiered discounts. Additional 2% payment processing fee.' },
-    { name: 'Freelancer.com', fee: '10%', details: '10% commission on projects. Additional fees for upgrades and featured listings.' },
-    { name: 'PeoplePerHour', fee: '10–20%', details: '20% for new freelancers, 10% after £500 lifetime earnings. Referral discounts available.' },
-    { name: 'Toptal', fee: '10%', details: '10% commission + client fees. Top-tier screening; vetted clients pay premium.' },
-    { name: 'Gun.io', fee: '10–15%', details: '10–15% depending on client acquisition method. For developers only.' },
-    { name: 'Codementor', fee: '30%', details: '30% on live sessions, 20% on projects. Small community but high-quality clients.' },
-    { name: 'Direct (own site)', fee: '0–5%', details: '0% if you handle payments yourself. 2.9% + $0.30 per transaction (Stripe/PayPal).' },
+    { name: 'Upwork', fee: '0–15% per contract', details: 'Upwork states that the freelancer service fee ranges from 0% to 15% per contract, is shown on the proposal or offer, and is fixed once the contract starts. Older guides quote a sliding 20%, 10% and 5% scale, which Upwork replaced in 2023. Connects (paid proposals) and withdrawal charges are separate.' },
+    { name: 'Fiverr', fee: '20%', details: 'A flat 20% of seller earnings, including tips, with no volume tiers. Buyers pay their own service fee on top of your price.' },
+    { name: 'Direct (own site or invoice)', fee: '0% platform fee', details: 'No marketplace commission. Card processors and payment services still charge a percentage plus a fixed fee per transaction, so check your provider’s rates.' },
   ]
 
   return (
     <article className="max-w-3xl mx-auto px-4 md:px-8 py-12 md:py-16">
       <h1 className="font-display text-4xl md:text-5xl mb-3 text-balance">Freelance Platform Fees: Know Your Real Take-Home</h1>
       <p className="text-muted mb-10 text-lg">Compare Upwork, Fiverr, Freelancer, and other platforms. See how much they take and how it affects your profit.</p>
+      <ArticleMeta />
       
       <div className="space-y-8">
         <section>
-          <h2 className="font-display text-2xl mb-6">Platform Fee Comparison</h2>
+          <h2 className="font-display text-2xl mb-6">What the two largest marketplaces charge sellers</h2>
           <div className="overflow-x-auto">
             <table className="w-full text-sm border-collapse">
               <thead>
@@ -47,6 +45,7 @@ export default function Page() {
               </tbody>
             </table>
           </div>
+          <p className="text-sm text-muted mt-4">Other marketplaces, including Freelancer.com, PeoplePerHour, Toptal and design contest sites, use different fee models and change them from time to time. Read the platform’s current fee page before you price, and recheck it at least once a year. This table was last reviewed on {siteMeta.lastUpdatedLabel}.</p>
         </section>
 
         <section className="bg-paper border border-border rounded-sm p-6">
@@ -58,7 +57,7 @@ export default function Page() {
               <strong>$4,000</strong>
             </div>
             <div className="flex justify-between text-muted">
-              <span>Upwork 10% fee (mid-tier):</span>
+              <span>Platform fee (10% assumed for this example):</span>
               <span>−$400</span>
             </div>
             <div className="flex justify-between text-muted">
@@ -66,12 +65,12 @@ export default function Page() {
               <span>−$116</span>
             </div>
             <div className="flex justify-between text-muted">
-              <span>Taxes (25% estimated):</span>
-              <span>−$971</span>
+              <span>Taxes (25% of the amount after fees):</span>
+              <span>−$871</span>
             </div>
             <div className="border-t border-border pt-3 flex justify-between">
               <span>Your take-home:</span>
-              <strong>$2,513</strong>
+              <strong>$2,613</strong>
             </div>
           </div>
         </section>
@@ -81,19 +80,19 @@ export default function Page() {
           <div className="space-y-4">
             <div className="border border-border rounded-sm p-4">
               <h3 className="font-medium mb-2">Payment Processing Fees</h3>
-              <p className="text-sm text-muted">Most platforms charge 2–3% + fixed fees per transaction. On a $4,000 payment, that's $116–120.</p>
+              <p className="text-sm text-muted">Card and payment services typically charge a percentage plus a fixed fee per transaction. Check the rate that applies to your payment method and country, since it varies.</p>
             </div>
             <div className="border border-border rounded-sm p-4">
               <h3 className="font-medium mb-2">Withdrawal Fees</h3>
-              <p className="text-sm text-muted">Some platforms charge $1–5 per withdrawal. Monthly withdrawals add up over time.</p>
+              <p className="text-sm text-muted">Some platforms and payment services charge each time you withdraw earnings. Batching withdrawals into fewer transfers can reduce the total.</p>
             </div>
             <div className="border border-border rounded-sm p-4">
               <h3 className="font-medium mb-2">Featured Listings & Promoted Jobs</h3>
-              <p className="text-sm text-muted">Upwork: $0.50–2 per job application. Fiverr: featured listings $5–10/month. These are optional but competitive.</p>
+              <p className="text-sm text-muted">Some platforms charge for proposals or for promotion. Upwork, for example, sells Connects, which are used to submit proposals. These costs are optional or variable, but in competitive categories they can become a regular expense, so include them in your business costs.</p>
             </div>
             <div className="border border-border rounded-sm p-4">
               <h3 className="font-medium mb-2">Currency Exchange Rates</h3>
-              <p className="text-sm text-muted">International clients = currency conversion fees (1–3%). Direct payment wallets like Wise charge less.</p>
+              <p className="text-sm text-muted">Being paid in a different currency can add conversion charges. Compare the effective exchange rate and fees of the payment methods available to you.</p>
             </div>
           </div>
         </section>
@@ -104,8 +103,8 @@ export default function Page() {
           <p className="font-mono text-sm bg-white p-3 rounded mb-4"><strong>Desired take-home ÷ (1 − platform fee %) = Price to charge</strong></p>
           <div className="text-sm space-y-2">
             <p><em>Example: You want $100/hour after fees.</em></p>
-            <p><em>On Upwork (10% fee): $100 ÷ 0.90 = charge $111.11/hour</em></p>
-            <p><em>On Fiverr (20% fee): $100 ÷ 0.80 = charge $125/hour</em></p>
+            <p><em>On a platform that takes 10%: $100 ÷ 0.90 = charge $111.11/hour</em></p>
+            <p><em>On a platform that takes 20% (Fiverr’s seller fee): $100 ÷ 0.80 = charge $125/hour</em></p>
           </div>
         </section>
 
