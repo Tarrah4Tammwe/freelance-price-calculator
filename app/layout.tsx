@@ -1,6 +1,9 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import './globals.css'
 import { seoConfig } from '@/config/seo.config'
+import { siteMeta } from '@/config/site.config'
+import SiteHeader from './components/SiteHeader'
+import SiteFooter from './components/SiteFooter'
 
 export const metadata: Metadata = {
   metadataBase: new URL(seoConfig.siteUrl),
@@ -9,13 +12,11 @@ export const metadata: Metadata = {
     template: `%s | ${seoConfig.siteName}`,
   },
   description: seoConfig.description,
-  keywords: seoConfig.keywords,
-  authors: [{ name: seoConfig.siteName }],
-  creator: seoConfig.siteName,
+  authors: [{ name: siteMeta.byline, url: `${seoConfig.siteUrl}/about` }],
+  creator: siteMeta.byline,
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: seoConfig.siteUrl,
     siteName: seoConfig.siteName,
     title: seoConfig.title,
     description: seoConfig.description,
@@ -24,7 +25,7 @@ export const metadata: Metadata = {
         url: seoConfig.ogImage,
         width: 1200,
         height: 630,
-        alt: 'Freelance Price Calculator — Set Your Rate & Profit with Confidence',
+        alt: 'Freelance Price Calculator: work out the rate you need',
       },
     ],
   },
@@ -39,14 +40,12 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true, 'max-image-preview': 'large' },
   },
-  alternates: {
-    canonical: seoConfig.siteUrl,
-  },
-  viewport: {
-    width: 'device-width',
-    initialScale: 1,
-    maximumScale: 5,
-  },
+}
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
 }
 
 const jsonLd = {
@@ -81,19 +80,6 @@ const jsonLd = {
       url: seoConfig.siteUrl,
       name: seoConfig.siteName,
       description: seoConfig.description,
-      potentialAction: {
-        '@type': 'SearchAction',
-        target: { '@type': 'EntryPoint', urlTemplate: `${seoConfig.siteUrl}/?q={search_term_string}` },
-        'query-input': 'required name=search_term_string',
-      },
-    },
-    {
-      '@type': 'FAQPage',
-      mainEntity: seoConfig.faqs.map((faq) => ({
-        '@type': 'Question',
-        name: faq.question,
-        acceptedAnswer: { '@type': 'Answer', text: faq.answer },
-      })),
     },
   ],
 }
@@ -122,7 +108,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="min-h-screen bg-paper">
+        <SiteHeader />
         {children}
+        <SiteFooter />
       </body>
     </html>
   )

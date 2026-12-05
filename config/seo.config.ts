@@ -1,9 +1,9 @@
 export const seoConfig = {
   siteName: 'Freelance Price Calculator',
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://freelancepricecalculator.com',
-  title: 'Freelance Price Calculator — Set Your Rate & Profit with Confidence',
+  title: 'Freelance Price Calculator: Work Out the Rate You Need',
   description:
-    'The most comprehensive freelance price calculator and freelance rate calculator online. Calculate your ideal hourly rate, day rate, project price, platform fees, and true take-home profit. Free tool for freelancers worldwide.',
+    'Free freelance rate calculator: work out the hourly rate, day rate and project price you need from your costs, tax and billable hours, including platform fees.',
   keywords: [
     'freelance price calculator',
     'freelance rate calculator',
@@ -27,17 +27,17 @@ export const seoConfig = {
     {
       question: 'How do I calculate my freelance rate?',
       answer:
-        'To calculate your freelance rate, add up your desired annual income, business expenses, and taxes. Divide by your billable hours per year (typically 1,000–1,200). This gives your minimum hourly rate. Our freelance price calculator does this automatically.',
+        'To calculate your freelance rate, add up your desired annual income, business expenses, and taxes. Divide by your billable hours per year (the calculator assumes 30 hours a week for 46 weeks). This gives your minimum hourly rate.',
     },
     {
       question: 'What is a good freelance hourly rate?',
       answer:
-        'A good freelance rate depends on your skill, experience, industry, and location. Globally, rates range from $25–$250/hour. Use our freelance rate calculator to find your personal minimum based on your actual costs.',
+        'A good freelance rate depends on your skill, experience, industry, and location. It depends on skill, experience, industry and market. Start from your own break-even rate, then compare it with the ranges on our industry rate pages.',
     },
     {
       question: 'How do platform fees affect my freelance income?',
       answer:
-        'Platforms like Upwork (10–20%), Fiverr (20%), and Freelancer.com (10%) take a significant cut. Our calculator accounts for all platform fees so you know your real take-home pay.',
+        'Fiverr takes 20% of seller earnings and Upwork states a freelancer fee of 0–15% per contract. The calculator raises your rate so that your take-home is unchanged after the fee.',
     },
     {
       question: 'How do I calculate a freelance project price?',
