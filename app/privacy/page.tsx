@@ -50,7 +50,7 @@ const sections: Section[] = [
   {
     heading: 'Messages you send us',
     blocks: [
-      { type: 'p', text: 'If you contact us, we use your message and email address to reply and to deal with the issue you raise. We do not sell this information or use it for marketing.' },
+      { type: 'p', text: 'If you contact us through the form, your name, email address and message are sent to our inbox by an email delivery service (Resend). We use them to reply and to deal with the issue you raise. We do not sell this information or use it for marketing.' },
     ],
   },
   {

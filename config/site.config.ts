@@ -9,8 +9,6 @@ export const siteMeta = {
   lastUpdatedLabel: '5 December 2026',
   // Occupational pay data used as the anchor for the industry rate pages.
   dataSource: 'US Bureau of Labor Statistics, Occupational Outlook Handbook (May 2025 pay data)',
-  // Set NEXT_PUBLIC_CONTACT_EMAIL in Vercel. The contact page shows it when present.
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || '',
 }
 
 // Hours assumption used throughout the editorial content. Matches the calculator defaults

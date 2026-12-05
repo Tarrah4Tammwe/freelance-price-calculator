@@ -1,7 +1,6 @@
 import ArticleShell from '@/app/components/ArticleShell'
 import { pageMeta } from '@/lib/meta'
-import { siteMeta } from '@/config/site.config'
-import ContactEmail from '@/app/components/ContactEmail'
+import ContactForm from '@/app/components/ContactForm'
 
 export const metadata = pageMeta(
   '/contact',
@@ -10,7 +9,6 @@ export const metadata = pageMeta(
 )
 
 export default function Page() {
-  const email = siteMeta.contactEmail
   return (
     <ArticleShell
       kicker="Contact"
@@ -20,7 +18,7 @@ export default function Page() {
       related="none"
     >
       <div className="text-ink leading-relaxed space-y-4">
-        <div><ContactEmail encoded={email ? Buffer.from(email).toString('base64') : ''} /></div>
+        <ContactForm />
         <h2 className="font-display text-2xl pt-4">What to write to us about</h2>
         <ul className="list-disc pl-6 space-y-2">
           <li>A factual error in a guide or an industry rate page, with the page address and what you think is wrong.</li>
